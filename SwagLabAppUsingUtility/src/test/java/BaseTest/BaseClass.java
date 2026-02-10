@@ -21,8 +21,8 @@ import com.aventstack.extentreports.reporter.ExtentSparkReporter;
 import com.aventstack.extentreports.reporter.configuration.Theme;
 import com.comcast.demoblaze.generic.fileutility.FileUtility;
 
-import Pages.Loginpage;
-import Pages.LogoutPage;
+import PagesTest.Loginpage;
+import PagesTest.LogoutPage;
 
 public class BaseClass {
 	FileUtility flib = new FileUtility();
@@ -66,8 +66,8 @@ public class BaseClass {
 	@BeforeClass(groups={"smokeTest" ,"regressionTest"})
 	public void configBC() throws IOException {
 		System.out.println("Bowser Launched Successfully");
-		String BROWSER = flib.getDataFromPropertiesFile("browser");
-		
+		//String BROWSER = flib.getDataFromPropertiesFile("browser");
+		String BROWSER = System.getProperty("browser");
 	
 
 		if (BROWSER.equals("chrome")) {
@@ -87,9 +87,12 @@ public class BaseClass {
 public void configBM() throws Throwable {
 		System.out.println("Successfully Login");
 		Loginpage lp = new Loginpage(getDriver());
-		String URL = flib.getDataFromPropertiesFile("url");
-		String USERNAME =flib.getDataFromPropertiesFile("username");
-		String PASSWORD = flib.getDataFromPropertiesFile("password");
+		//String URL = flib.getDataFromPropertiesFile("url");
+		//String USERNAME =flib.getDataFromPropertiesFile("username");
+		//String PASSWORD = flib.getDataFromPropertiesFile("password");
+		String URL =System.getProperty("url");
+		String USERNAME =System.getProperty("username");
+		String PASSWORD = System.getProperty("password");
 		lp.logintoapp(URL, USERNAME,PASSWORD);
 		
 		

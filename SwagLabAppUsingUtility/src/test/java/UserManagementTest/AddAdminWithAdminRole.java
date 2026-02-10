@@ -13,7 +13,7 @@ import com.comcast.demoblaze.generic.webdriverutility.JavaUtility;
 import com.comcast.demoblaze.generic.webdriverutility.WebdriverUtility;
 
 import BaseTest.BaseClass;
-import Pages.Homepage;
+import PagesTest.Homepage;
 @Listeners(BaseTest.listenerutility.class)
 public class AddAdminWithAdminRole extends BaseClass {
 @Test(groups="smokeTest")

@@ -5,7 +5,7 @@ import org.testng.annotations.Test;
 import com.comcast.demoblaze.generic.webdriverutility.WebdriverUtility;
 
 import BaseTest.BaseClass;
-import Pages.Homepage;
+import PagesTest.Homepage;
 
 public class AddAdminwithESSRole extends BaseClass {
 	@Test
